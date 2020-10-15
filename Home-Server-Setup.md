@@ -191,6 +191,10 @@ PasswordAuthentication no
 PubkeyAuthentication yes
 AuthorizedKeysFile  .ssh/authorized_keys .ssh/authorized_keys2
 ```
+Also disable login as root:   
+```
+PermitRootLogin no
+```
 
 Make sure to edit the .ssh/authorized_keys file to include you public SSH key.
 You can also ask other people for their keys and add them to this file if you want them to 
