@@ -21,6 +21,7 @@ Communication between the Network Table server and client is done using ZMQ_PAIR
 Every time a client connects to the Network Table, a new pair of sockets is created.
 When a client disconnects from the Network Table, the socket is destroyed.
 However, to create a new pair of sockets, the client first must send a request to connect to Network Table. The body of the message is the string "connect".
+If you are sending strings to the network table and not using C/C++ **make sure your strings are null terminated**.
 The Network Table will reply with a string which tells the client where to connect their ZMQ_PAIR socket to. Here are example steps for the client in order (C++):
 
 Create a ZMQ_REQ socket and connect it to ipc:///tmp/sailbot/NetworkTable.
