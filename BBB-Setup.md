@@ -49,12 +49,14 @@ config-pin -q P9.26
 
 ```
 
-### Enable DHCP  
+### Set ethernet static ip  
 edit ```/etc/network/interfaces```
-uncomment block below.
+and give the ethernet a static IP address:
 ```
-#auto eth0
-#iface eth0 inet dhcp
+auto eth0
+iface eth0 inet static
+    address 192.168.1.82
+    netmask 255.255.255.0
 ```
 
 ### Setup tinc VPN
