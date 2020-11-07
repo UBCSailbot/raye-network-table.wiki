@@ -49,15 +49,15 @@ config-pin -q P9.26
 
 ```
 
-### Set ethernet and tun0 static ip  
+### Enable DHCP for ethernet
 edit ```/etc/network/interfaces```
-and give the ethernet a static IP address:
+uncomment block below.
 ```
-auto eth0
-iface eth0 inet static
-    address 192.168.1.82
-    netmask 255.255.255.0
+#auto eth0
+#iface eth0 inet dhcp
 ```
+
+### Enable tun0 (bugfix)
 This is some sort of bug, but to get the VPN to work
 on this specific version of debian for the BBB, you need
 to manually add tun0 tun the interfaces file:
