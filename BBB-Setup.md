@@ -62,6 +62,7 @@ This is some sort of bug, but to get the VPN to work
 on this specific version of debian for the BBB, you need
 to manually add tun0 tun the interfaces file:
 ```
+auto tun0
 iface tun0 inet static
     address 10.0.0.3
     netmask 255.255.255.0
