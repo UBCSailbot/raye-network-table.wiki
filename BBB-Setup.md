@@ -57,6 +57,17 @@ uncomment block below.
 #iface eth0 inet dhcp
 ```
 
+### Enable vcan0 on boot
+add "vcan" to /etc/modules.
+add the following to /etc/network/interfaces:
+```
+auto vcan0
+   iface vcan0 inet manual
+   pre-up /sbin/ip link add dev $IFACE type vcan
+   up /sbin/ifconfig $IFACE up
+
+```
+
 ### Enable tun0 (bugfix)
 This is some sort of bug, but to get the VPN to work
 on this specific version of debian for the BBB, you need
