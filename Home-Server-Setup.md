@@ -257,3 +257,14 @@ you will need the generated admin password. You can get it from
 ```/jenkins/home/secrets/initialAdminPassword```  
 Use this password once on the initial webpage to get past the setup. The setup should involve creating a Jenkins
 user. Make sure to write down the name/password you use for Jenkins, and you should be good to go.
+
+## Virtual ethernet setup
+```
+ip link add veth0 type veth peer name veth1
+ip addr add 192.168.1.60/24 dev veth0
+ip addr add 192.168.1.61/24 dev veth1
+ip link set veth0 up
+ip link set veth1 up
+```
+
+After this, you can use virtual ethernet ports veth0/1.
