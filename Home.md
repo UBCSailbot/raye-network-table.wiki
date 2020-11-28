@@ -17,3 +17,8 @@ The code in this repository is responsible for:
  - Integration testing of all the described systems.
 
 For more details, see the [System Architecture Page](./System-Architecture.md)
+
+Other userful documentation:  
+https://docs.rockblock.rock7.com/reference  
+https://docs.rockblock.rock7.com/docs/integration-with-application  
+https://ubcsailbot.atlassian.net/wiki/spaces/ADA2/pages/506167525/CAN+Bus+Inputs+and+Outputs  
