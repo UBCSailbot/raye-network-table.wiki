@@ -27,3 +27,6 @@ For Tinc:
 3. Generate SSH Key on aws server as 'Jenkins' user
 
 4. Copy SSH Keys into github
+
+Todo:
+run git submodule sync or add it to the jenkinsfile(?). change jenkins to use /bin/bash
