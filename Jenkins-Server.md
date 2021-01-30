@@ -1,4 +1,4 @@
-# AWS Server Setup for Jenkins:
+#Server Setup for Jenkins:
 
 1. Create an EC2 Instance
 
