@@ -81,7 +81,7 @@ a) Create configuration directories:
 
 b) Create tinc configuration file:
 
-`sudo vim /etc/tinc/sailbotbpn/tinc.conf`
+`sudo vim /etc/tinc/sailbotvpn/tinc.conf`
 
 ```
 Name = aws_sailbot
@@ -153,7 +153,7 @@ copy contents from NUC:
 
 k) Start the VPN in debug mode:
 
-`sudo tincd -n netname -D -d3`
+`sudo tincd -n sailbotvpn -D -d3`
 
 This crap can get messy to stop 
 
