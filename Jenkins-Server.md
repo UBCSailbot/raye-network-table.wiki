@@ -1,5 +1,7 @@
 #Server Setup for Jenkins:
 
+**AMAZON AWS**
+
 1. Create an EC2 Instance
 
 Choose (Free) Ubuntu 20.04
@@ -11,6 +13,10 @@ For Jenkins:
 For Tinc:
 - Custom TCP, port 655
 - Custom UDP, port 655
+
+**DigitalOcean**
+
+Firewall -> Add New Firewall
 
 2. SSH Into Server and Install Java
 
