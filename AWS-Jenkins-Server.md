@@ -25,7 +25,11 @@ sudo apt-get update
 sudo apt-get install jenkins
 
 # Jenkins Setup
-- Configure Jenkins to run bash
+0. Configure Jenkins to run bash
+
+Jenkins -> Configure System --> Shell executable
+
+/bin/bash
 
 1. Add new webhook to github
 Payload URL: <PUBLIC_DNS>:8080
@@ -50,7 +54,7 @@ Leave ID field blank
 
 Jenkins -> Nodes -> New Node
 
-
+5. Add 'New Item' (nuc_bbb_integration tests)
 
 
 
