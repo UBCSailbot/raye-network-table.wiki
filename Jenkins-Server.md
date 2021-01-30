@@ -12,7 +12,9 @@ For Tinc:
 - Custom TCP, port 655
 - Custom UDP, port 655
 
-2. Install Java
+2. SSH Into Server and Install Java
+
+ssh -i ubcsailbotaws.pem ubuntu@ec2-35-182-184-129.ca-central-1.compute.amazonaws.com
 
 sudo apt install default-jre
 
