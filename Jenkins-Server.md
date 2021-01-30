@@ -38,49 +38,6 @@ sudo apt-get install jenkins
 
 `sudo apt-get install build-essential cppcheck pep8 cmake clang libzmq3-dev libboost-all-dev pkg-config libprotobuf-dev protobuf-compiler`
 
-# Jenkins Setup
-Unlock Jenkins:
-
-In a browser go to <PUBLIC_DNS>:8080
-
-You will need to unlock jenkins by copying:
-
-`cat /var/lib/jenkins/secrets/initialAdminPassword`
-
-Install Suggested Plugins
-
-0. Configure Jenkins to run bash
-
-Jenkins -> Configure System --> Shell executable
-
-/bin/bash
-
-1. Add new webhook to github
-Payload URL: <PUBLIC_DNS>:8080
-
-2. Add github credentials to Jenkins:
-
-Jenkins -> Credentials -> System -> Global Credentials
-
-```
-Type: Username/Password
-
-Username: ubcsailbot
-
-Password: Github Personal access token
-
-Leave ID field blank
-```
-
-3. Add BBB/NUC Credentials
-
-4. Add BBB/NUC Agents
-
-Jenkins -> Nodes -> New Node
-
-5. Add 'New Item' (nuc_bbb_integration tests)
-
-
 
 # Tinc Setup
 https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-a-basic-vpn-on-ubuntu-18-04
@@ -120,7 +77,7 @@ Subnet = 10.0.0.1/32
 
 d) Generate a pair of public and private RSA keys for this host:
 
-`sudo tincd -n aws_sailbot -K4096`
+`sudo tincd -n sailbotvpn -K4096`
 
 
 e) Create tinc-up, the script that will run whenever the "aws_sailbot" VPN is started:
@@ -147,7 +104,7 @@ ip link set $INTERFACE down
 
 g) Make the scripts executable:
 
-`sudo chmod 755 /etc/tinc/netname/tinc-*`
+`sudo chmod 755 /etc/tinc/sailbotvpn/tinc-*`
 
 
 h) Open the firewall for Tinc port 655:
@@ -197,6 +154,109 @@ NUC:
 ping 10.0.0.2 
 ssh debian@10.0.0.2
 ```
+
+
+# Jenkins Setup
+Unlock Jenkins:
+
+In a browser go to <PUBLIC_DNS>:8080
+
+You will need to unlock jenkins by copying:
+
+`cat /var/lib/jenkins/secrets/initialAdminPassword`
+
+Install Suggested Plugins
+
+0. Configure Jenkins to run bash
+
+Jenkins -> Configure System --> Shell executable
+
+`/bin/bash`
+
+1. Add new webhook to github
+Payload URL: <PUBLIC_DNS>:8080
+
+2. Add github credentials to Jenkins:
+
+Jenkins -> Credentials -> System -> Global Credentials
+
+```
+Type: Username/Password
+
+Username: ubcsailbot
+
+Password: Github Personal access token
+
+Leave ID field blank
+```
+
+3. Add BBB/NUC Credentials
+
+4. Add BBB/NUC Agents
+**BBB**
+
+Remote root director: `/home/debian`
+
+Labels: `arm`
+
+Usage: `Only build jobs with label expressions matching this node`
+
+Launch method: `SSH`
+
+Host: `10.0.0.3`
+
+Credentials: `bbb global credential added in step 3`
+
+Host Key Verification Strategy: `Non verifying Verification Strategy`
+
+**NUC**
+
+Remote root director: `/home/raye`
+
+Labels: `control`
+
+Usage: `Only build jobs with label expressions matching this node`
+
+Launch method: `SSH`
+
+Host: `10.0.0.2`
+
+Credentials: `NUC global credential added in step 3`
+
+Host Key Verification Strategy: `Non verifying Verification Strategy`
+
+Jenkins -> Nodes -> New Node
+
+5. Add 'New Item' (nuc_bbb_integration tests)
+
+a) Add GitHub as Branch Sources
+
+Credentials: Add ubcsailbot credentials
+
+6. Add 'New Item' (Static Analysis)
+
+Create Freestyle Project
+
+Check `Discard old builds`
+
+Check `GitHub project` 
+
+Enter project url
+
+Source Code Management: `Git`
+   
+    Branches to build: `**`
+
+Build Triggers: `GitHub hook trigger for GITcm polling`
+
+Build: `Execute shell`
+
+    Enter Commands
+
+Post-build Actions: `Set GitHub commit status`
+
+    Status result: `One of default messages and statuses`
+
 
 # Generating SSH Keys
 1. Generate SSH Key on BBB
