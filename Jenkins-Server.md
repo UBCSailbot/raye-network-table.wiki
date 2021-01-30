@@ -36,7 +36,7 @@ sudo apt-get install jenkins
 
 4. Install all dependencies
 
-sudo apt-get install build-essential cppcheck pep8 cmake clang libzmq3-dev libboost-all-dev pkg-config libprotobuf-dev protobuf-compiler
+`sudo apt-get install build-essential cppcheck pep8 cmake clang libzmq3-dev libboost-all-dev pkg-config libprotobuf-dev protobuf-compiler`
 
 # Jenkins Setup
 Unlock Jenkins:
