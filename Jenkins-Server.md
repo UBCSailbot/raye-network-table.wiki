@@ -1,4 +1,4 @@
-#Server Setup for Jenkins:
+# Server Setup for Jenkins:
 
 **AMAZON AWS**
 
@@ -26,17 +26,29 @@ sudo apt install default-jre
 
 3. Install Jenkins
 
+```
 wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
 sudo sh -c 'echo deb https://pkg.jenkins.io/debian-stable binary/ > \
     /etc/apt/sources.list.d/jenkins.list'
 sudo apt-get update
 sudo apt-get install jenkins
+```
 
 4. Install all dependencies
 
 sudo apt-get install build-essential cppcheck pep8 cmake clang libzmq3-dev libboost-all-dev pkg-config libprotobuf-dev protobuf-compiler
 
 # Jenkins Setup
+Unlock Jenkins:
+
+In a browser go to <PUBLIC_DNS>:8080
+
+You will need to unlock jenkins by copying:
+
+`cat /var/lib/jenkins/secrets/initialAdminPassword`
+
+Install Suggested Plugins
+
 0. Configure Jenkins to run bash
 
 Jenkins -> Configure System --> Shell executable
