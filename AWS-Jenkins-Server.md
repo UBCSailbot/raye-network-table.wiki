@@ -30,7 +30,73 @@ sudo apt-get install jenkins
 # Tinc Setup
 https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-a-basic-vpn-on-ubuntu-18-04
 
+sudo apt update
+sudo apt install tinc
 
+sudo mkdir -p /etc/tinc/sailbotvpn/hosts
+
+sudo nano /etc/tinc/sailbotbpn/tinc.conf
+Name = aws_sailbot
+AddressFamily = ipv4
+Interface = tun0
+  
+sudo nano /etc/tinc/sailbotvpn/hosts/aws_sailbot
+Address = 99.79.49.250
+Subnet = 10.0.0.1/32
+       
+    
+sudo tincd -n netname -K4096
+
+
+sudo vim /etc/tinc/sailbotvpn/tinc-up
+
+#!/bin/sh
+ip link set $INTERFACE up
+ip addr add 10.0.0.1/32 dev $INTERFACE
+ip route add 10.0.0.0/24 dev $INTERFACE
+
+
+sudo nano /etc/tinc/netname/tinc-down
+
+#!/bin/sh
+ip route del 10.0.0.0/24 dev $INTERFACE
+ip addr del 10.0.0.1/32 dev $INTERFACE
+ip link set $INTERFACE down
+
+
+sudo chmod 755 /etc/tinc/netname/tinc-*
+
+sudo ufw allow 655
+
+
+
+Copy the public RSA key into clients (BBB and NUC)
+copy from:
+/etc/tinc/sailbotvpn/hosts
+
+
+vim /etc/tinc/sailbotvpn/hosts/aws_sailbot
+Copy RSA key
+
+
+Copy BBB RSA key to server
+
+
+NUC:
+// Don't need to change anything:
+cd /etc/tinc/sailbotvpn
+sudo vim tinc.conf
+
+ssh sailbot@10.0.0.2
+cd /etc/tinc/sailbotvpn/hosts
+sudo vim aws_sailbot
+change the IP to match the public DNS of the aws server
+
+BBB:
+ssh debian@10.0.0.3
+cd /etc/tinc/sailbotvpn/hosts
+sudo vim aws_sailbot
+change the IP to match the public DNS of the aws server
 
 # Generating SSH Keys
 1. Generate SSH Key on BBB
@@ -43,3 +109,12 @@ https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-
 
 Todo:
 run git submodule sync or add it to the jenkinsfile(?). change jenkins to use /bin/bash
+
+
+
+# SSH into BBB from server
+ssh debian@10.0.0.3
+
+# SSH into NUC from server
+ssh raye@10.0.0.2
+
