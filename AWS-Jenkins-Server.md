@@ -27,6 +27,33 @@ sudo apt-get install jenkins
 # Jenkins Setup
 - Configure Jenkins to run bash
 
+1. Add new webhook to github
+Payload URL: <PUBLIC_DNS>:8080
+
+2. Add github credentials to Jenkins:
+
+Jenkins -> Credentials -> System -> Global Credentials
+
+```
+Type: Username/Password
+
+Username: ubcsailbot
+
+Password: Github Personal access token
+
+Leave ID field blank
+```
+
+3. Add BBB/NUC Credentials
+
+4. Add BBB/NUC Agents
+
+Jenkins -> Nodes -> New Node
+
+
+
+
+
 # Tinc Setup
 https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-a-basic-vpn-on-ubuntu-18-04
 
