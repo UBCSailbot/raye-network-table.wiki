@@ -74,7 +74,7 @@ sudo apt install tinc
 
 2. Configure Tinc Server
 
-Create configuration directories:
+a) Create configuration directories:
 
 `sudo mkdir -p /etc/tinc/sailbotvpn/hosts`
 
