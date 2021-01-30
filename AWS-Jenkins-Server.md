@@ -30,38 +30,65 @@ sudo apt-get install jenkins
 # Tinc Setup
 https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-a-basic-vpn-on-ubuntu-18-04
 
+1. Install Tinc
+
+```
 sudo apt update
 sudo apt install tinc
+```
 
-sudo mkdir -p /etc/tinc/sailbotvpn/hosts
+2. Configure Tinc Server
 
-sudo nano /etc/tinc/sailbotbpn/tinc.conf
+Create configuration directories:
+
+`sudo mkdir -p /etc/tinc/sailbotvpn/hosts`
+
+
+b) Create tinc configuration file:
+
+`sudo vim /etc/tinc/sailbotbpn/tinc.conf`
+
+```
 Name = aws_sailbot
 AddressFamily = ipv4
 Interface = tun0
-  
-sudo nano /etc/tinc/sailbotvpn/hosts/aws_sailbot
-Address = 99.79.49.250
+```
+
+c) Configure a tinc node named "aws_sailbot" with a network interface called tun0 which will use IPv4:
+
+`sudo vim /etc/tinc/sailbotvpn/hosts/aws_sailbot`
+
+```
+Address = <PUBLIC_DNS_IP>
 Subnet = 10.0.0.1/32
-       
-    
-sudo tincd -n netname -K4096
+```       
+
+d) Generate a pair of public and private RSA keys for this host:
+
+`sudo tincd -n aws_sailbot -K4096`
 
 
-sudo vim /etc/tinc/sailbotvpn/tinc-up
+e) Create tinc-up, the script that will run whenever the "aws_sailbot" VPN is started:
 
+`sudo vim /etc/tinc/sailbotvpn/tinc-up`
+
+```
 #!/bin/sh
 ip link set $INTERFACE up
 ip addr add 10.0.0.1/32 dev $INTERFACE
 ip route add 10.0.0.0/24 dev $INTERFACE
+```
 
+f) Create tinc-down, the script that will remove the virtual network interface when the VPN is stopped:
 
-sudo nano /etc/tinc/netname/tinc-down
+`sudo vim /etc/tinc/sailbotvpn/tinc-down`
 
+```
 #!/bin/sh
 ip route del 10.0.0.0/24 dev $INTERFACE
 ip addr del 10.0.0.1/32 dev $INTERFACE
 ip link set $INTERFACE down
+```
 
 
 sudo chmod 755 /etc/tinc/netname/tinc-*
