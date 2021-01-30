@@ -90,40 +90,58 @@ ip addr del 10.0.0.1/32 dev $INTERFACE
 ip link set $INTERFACE down
 ```
 
+g) Make the scripts executable:
 
-sudo chmod 755 /etc/tinc/netname/tinc-*
-
-sudo ufw allow 655
-
+`sudo chmod 755 /etc/tinc/netname/tinc-*`
 
 
-Copy the public RSA key into clients (BBB and NUC)
-copy from:
-/etc/tinc/sailbotvpn/hosts
+h) Open the firewall for Tinc port 655:
+
+`sudo ufw allow 655`
 
 
-vim /etc/tinc/sailbotvpn/hosts/aws_sailbot
-Copy RSA key
+i) Copy the public RSA key into clients (BBB and NUC):
 
+copy contents from aws server to BBB & NUC:
 
-Copy BBB RSA key to server
+`/etc/tinc/sailbotvpn/hosts/hosts/aws_sailbot`
 
+j) Copy public RSA keys from clients (BBB and NUC) to server:
+
+copy contents from BBB:
+
+`/etc/tinc/sailbotvpn/hosts/hosts/bbb`
+
+copy contents from NUC:
+
+`/etc/tinc/sailbotvpn/hosts/hosts/nuc`
+
+k) Start the VPN in debug mode:
+
+`sudo tincd -n netname -D -d3`
+
+This crap can get messy to stop 
+
+l) Enable/start the VPN:
+
+```
+sudo systemctl enable tinc@sailbotvpn
+sudo systemctl start tinc@sailbotvpn
+```
+
+m) Test it out !
+
+BBB: 
+```
+ping 10.0.0.3 
+ssh debian@10.0.0.3
+```
 
 NUC:
-// Don't need to change anything:
-cd /etc/tinc/sailbotvpn
-sudo vim tinc.conf
-
-ssh sailbot@10.0.0.2
-cd /etc/tinc/sailbotvpn/hosts
-sudo vim aws_sailbot
-change the IP to match the public DNS of the aws server
-
-BBB:
-ssh debian@10.0.0.3
-cd /etc/tinc/sailbotvpn/hosts
-sudo vim aws_sailbot
-change the IP to match the public DNS of the aws server
+```
+ping 10.0.0.2 
+ssh debian@10.0.0.2
+```
 
 # Generating SSH Keys
 1. Generate SSH Key on BBB
