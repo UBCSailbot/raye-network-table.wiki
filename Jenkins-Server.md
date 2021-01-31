@@ -270,6 +270,14 @@ Post-build Actions: `Set GitHub commit status`
 
 3. Generate SSH Key on aws server as 'Jenkins' user
 
+```
+su - jenkins
+ssh-keygen -t ed25519 -C software@ubcsailbot.org
+cat ~/.ssh/id_ed
+```
+
+Copy the ssh key into UBC Sailbot github 
+
 4. Copy SSH Keys into github
 
 Todo:
