@@ -48,6 +48,11 @@ pip3 install pyzmq protobuf python-can
 pip2 install pyserial requests
 ```
 
+May need to install pip2:
+https://linuxize.com/post/how-to-install-pip-on-ubuntu-20.04/
+
+https://stackoverflow.com/questions/65869381/pip2-installation-on-ubuntu-20-04
+
 MAYBE: may need to manually run submodule command as Jenkins user to authenticate?
 
 
