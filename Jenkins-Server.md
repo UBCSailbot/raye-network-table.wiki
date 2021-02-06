@@ -43,6 +43,8 @@ sudo apt-get install jenkins
 
 `sudo apt-get install build-essential cppcheck pep8 cmake clang libzmq3-dev libboost-all-dev pkg-config libprotobuf-dev protobuf-compiler`
 
+MAYBE: may need to manually run submodule command as Jenkins user to authenticate?
+
 
 # Tinc Setup
 https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-a-basic-vpn-on-ubuntu-18-04
