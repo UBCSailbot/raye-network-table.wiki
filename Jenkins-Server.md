@@ -202,7 +202,7 @@ Leave ID field blank
 
 Remote root director: `/home/debian`
 
-Labels: `arm`
+Labels: `bbb`
 
 Usage: `Only build jobs with label expressions matching this node`
 
@@ -218,7 +218,7 @@ Host Key Verification Strategy: `Non verifying Verification Strategy`
 
 Remote root director: `/home/raye`
 
-Labels: `control`
+Labels: `nuc`
 
 Usage: `Only build jobs with label expressions matching this node`
 
