@@ -43,6 +43,11 @@ sudo apt-get install jenkins
 
 `sudo apt-get install build-essential cppcheck pep8 cmake clang libzmq3-dev libboost-all-dev pkg-config libprotobuf-dev protobuf-compiler`
 
+```
+pip3 install pyzmq protobuf python-can
+pip2 install pyserial requests
+```
+
 MAYBE: may need to manually run submodule command as Jenkins user to authenticate?
 
 
