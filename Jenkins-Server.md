@@ -329,3 +329,10 @@ ssh debian@10.0.0.3
 ssh raye@10.0.0.2
 
 git commit -m "MESSAGE" --author="your_github_username <YOUR_EMAIL>"
+
+
+***
+
+NOTE: When first running Jenkins builds, need to run git submodule command in workspaces/can_nuc_bbb_integration 
+
+May also need to ssh into nuc and delete the workspaces/can_nuc_bbb_integration directory
