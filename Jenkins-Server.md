@@ -48,6 +48,17 @@ pip3 install pyzmq protobuf python-can
 pip2 install pyserial requests
 ```
 
+Install dependencies for global-pathfinding:
+```
+sudo apt-get install curl libcurl4-gnutls-dev build-essential clang libboost-dev libboost-program-options-dev libglew-dev libglm-dev libeigen3-dev cppcheck xorg-dev libglu1-mesa-dev cmake libzmq3-dev -y
+
+sudo apt-get -y install libeccodes-dev libeccodes-tools libopenjp2-7-dev
+```
+
+May need to install pip:
+`sudo apt-get install python3-pip`
+`sudo apt-get install python2-pip`
+
 May need to install pip2:
 https://linuxize.com/post/how-to-install-pip-on-ubuntu-20.04/
 
@@ -133,17 +144,17 @@ i) Copy the public RSA key into clients (BBB and NUC):
 
 copy contents from aws server to BBB & NUC:
 
-`/etc/tinc/sailbotvpn/hosts/hosts/aws_sailbot`
+`/etc/tinc/sailbotvpn/hosts/aws_sailbot`
 
 j) Copy public RSA keys from clients (BBB and NUC) to server:
 
 copy contents from BBB:
 
-`/etc/tinc/sailbotvpn/hosts/hosts/bbb`
+`/etc/tinc/sailbotvpn/hosts/bbb`
 
 copy contents from NUC:
 
-`/etc/tinc/sailbotvpn/hosts/hosts/nuc`
+`/etc/tinc/sailbotvpn/hosts/nuc`
 
 k) Start the VPN in debug mode:
 
@@ -249,9 +260,19 @@ Jenkins -> Nodes -> New Node
 
 5. Add 'New Item' (nuc_bbb_integration tests)
 
+Create Multibranch Pipeline
+
 a) Add GitHub as Branch Sources
 
 Credentials: Add ubcsailbot credentials
+
+Behaviours: Keep 'Discover branches' and set Strategy to 'All branches'
+
+Build Configuration: 
+
+Script Path = jenkins/can_bbb_nuc_integration.jenkinsfile
+
+
 
 6. Add 'New Item' (Static Analysis)
 
