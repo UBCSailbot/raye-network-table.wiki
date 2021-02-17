@@ -26,6 +26,7 @@ Firewall -> Add New Firewall
 
 2. SSH Into Server and Install Java
 
+`sudo apt-get update`
 
 `sudo apt install default-jre`
 
@@ -57,7 +58,7 @@ sudo apt-get -y install libeccodes-dev libeccodes-tools libopenjp2-7-dev
 
 May need to install pip:
 `sudo apt-get install python3-pip`
-`sudo apt-get install python2-pip`
+`sudo apt-get install python-pip`
 
 May need to install pip2:
 https://linuxize.com/post/how-to-install-pip-on-ubuntu-20.04/
