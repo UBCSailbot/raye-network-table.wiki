@@ -306,3 +306,4 @@ ssh debian@10.0.0.3
 # SSH into NUC from server
 ssh raye@10.0.0.2
 
+git commit -m "MESSAGE" --author="your_github_username <YOUR_EMAIL>"
