@@ -172,6 +172,9 @@ ping 10.0.0.2
 ssh debian@10.0.0.2
 ```
 
+**NOTE: install dependencies as root, but any jenkins related commands do as Jenkins user**
+
+su jenkins
 
 # Jenkins Setup
 Unlock Jenkins:
