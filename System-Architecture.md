@@ -42,3 +42,8 @@ to SSH into the server (which has a static public IP address), and from there SS
 The Land Server also runs a [Jenkins](https://en.wikipedia.org/wiki/Jenkins_(software)) server, an automated build system. This is not relevant to the boat when it is on its
 final journey; however the automated build system will run tests on the real hardware during development. The Jenkins server
 connects to the BBB and Intel NUC using the VPN.
+
+
+Here is the flow of data. The final goal is the get the winch/rudder outputs
+into the CANbus. From there it's handled by the electrical team.  
+![](images/DataFlowChart.png)
