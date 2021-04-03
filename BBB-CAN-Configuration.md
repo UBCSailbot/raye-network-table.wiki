@@ -1,5 +1,7 @@
 CAN:
+
 On BBB:
+
 ifconfig -a (This will list all the interfaces that are On or Off)
 
 ifconfig (can0 will not be there if it is Off)
