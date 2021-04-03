@@ -336,22 +336,3 @@ git commit -m "MESSAGE" --author="your_github_username <YOUR_EMAIL>"
 NOTE: When first running Jenkins builds, need to run git submodule command in workspaces/can_nuc_bbb_integration 
 
 May also need to ssh into nuc and delete the workspaces/can_nuc_bbb_integration directory
-
-
-
-
-CAN:
-On BBB:
-ifconfig -a (This will list all the interfaces that are On or Off)
-
-ifconfig (can0 will not be there if it is Off)
-
-sudo ip link set can0 type can bitrate 500000
-
-sudo ip link set up can0
-
-ifconfig (you should now see can0)
-
-candump0 
-
-https://sgframework.readthedocs.io/en/latest/cantutorial.html
