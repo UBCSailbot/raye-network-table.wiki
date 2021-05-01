@@ -26,6 +26,14 @@ This script will retrieve data sent from the BBB and publish it to the /sensors 
 5. Run boat_controller
 
 ## Rockblock+
+The Rockblock is our satellite that will transfer sensor and UCCM data from the BBB to our land server
+
+https://rockblock.rock7.com/Operations
+
+https://docs.rockblock.rock7.com/reference#receiving-mo-messages-via-http-webhook
+
+Iridium hosts a server that will handle the HTTP requests sent by our code (ie. land_satellite_listener and bbb_satellite_listener)
+
 ### Land Server
 1. Run land_satellite_listener
 
