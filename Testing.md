@@ -1,4 +1,16 @@
 # Manual Systems Testing
+## SOFT Integration Testing
+### BBB
+Start network table server\
+`cd build/bin`\
+`./network_table_server`
+
+Start BBB Ethernet Listener\
+`./bbb_ethernet_listener`
+
+Start BBB CANbus Listener\
+`./bbb_can_listener`
+
 ## Rudder
 ### BBB
 The BBB is connected to the CANbus. As of right now, _mock_ data is constantly being outputted onto the CANbus.
