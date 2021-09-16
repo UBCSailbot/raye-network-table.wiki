@@ -1,6 +1,13 @@
 # Manual Systems Testing
 ## SOFT Integration Testing
+The network table is the glue between the software and electrical systems.\
+We want to verify the flow of data between global pathfinding on the landserver, local pathfinding on the NUC, boat controller on the NUC, and the sensor/motor data relayed onto the CANbus.
+
 ### BBB
+Build the code
+`cd build`\
+`make`
+
 Start network table server\
 `cd build/bin`\
 `./network_table_server`
@@ -10,6 +17,17 @@ Start BBB Ethernet Listener\
 
 Start BBB CANbus Listener\
 `./bbb_can_listener`
+
+### NUC
+Build the code\
+`cd build`\
+`make -j8`\
+
+`cd ~/catkin_ws`\
+`catkin_make`
+
+Start roscore\
+`roscore`
 
 ## Rudder
 ### BBB
